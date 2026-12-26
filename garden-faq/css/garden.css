@@ -1,0 +1,123 @@
+.garden-faq {
+  --ink: #153d32;
+  --leaf: #286549;
+  --paper: #faf8ee;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: clamp(3rem, 10vw, 9rem);
+}
+
+.garden-faq .container {
+  max-width: 68rem;
+}
+
+.garden-label {
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.garden-faq .sprout {
+  display: flex;
+  align-items: flex-end;
+  width: 2rem;
+}
+
+.garden-faq .sprout::before,
+.garden-faq .sprout::after {
+  content: "";
+  width: 50%;
+  height: 1rem;
+  background: var(--leaf);
+  border-radius: 0 100%;
+}
+
+.garden-faq .sprout::after {
+  height: 1.5rem;
+  background: #81a642;
+  border-radius: 100% 0;
+}
+
+.garden-faq .title {
+  margin: 1.5rem 0 1rem;
+  color: inherit;
+  font: 500 clamp(2.8rem, 6vw, 5rem)/1 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.garden-faq .title span {
+  color: #c4512c;
+}
+
+.garden-intro,
+.garden-faq details p {
+  line-height: 1.65;
+  color: #425e51;
+}
+
+.garden-intro {
+  max-width: 32ch;
+  text-wrap: balance;
+  font-size: 1.1rem;
+}
+
+.garden-faq details {
+  border-top: 1px solid #abc0ad;
+}
+
+.garden-faq details:last-child {
+  border-bottom: 1px solid #abc0ad;
+}
+
+.garden-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.garden-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.garden-faq summary:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+.garden-faq summary::after {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / 45% 2px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 2px 45% no-repeat,
+              #e0ebd6;
+}
+
+.garden-faq details[open] summary::after {
+  background: linear-gradient(white, white) center / 45% 2px no-repeat, var(--leaf);
+}
+
+.garden-faq details p {
+  padding: 0 3rem 1.5rem 0;
+}
+
+@media (forced-colors: active) {
+  .garden-faq summary {
+    display: list-item;
+    list-style: revert;
+  }
+
+  .garden-faq summary::after {
+    display: none;
+  }
+}
